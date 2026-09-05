@@ -1,0 +1,12 @@
+# Container image for the anomaly-scoring Lambda function.
+# Using AWS's official Lambda Python base image guarantees the compiled
+# parts of pandas/numpy/xgboost match what Lambda actually runs on,
+# regardless of what OS you're building this on (Mac, Windows, Linux all
+# produce an identical, correct image here - that's the whole point of
+# building a container instead of a plain .zip for this function).
+FROM public.ecr.aws/lambda/python:3.11
+
+COPY src/production/lambda_handler.py ${LAMBDA_TASK_ROOT}/
+RUN pip install --no-cache-dir pandas numpy scikit-learn xgboost boto3
+
+CMD ["lambda_handler.lambda_handler"]

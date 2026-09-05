@@ -1,0 +1,38 @@
+[
+  {
+    "query": "What is the settlement cycle for disputed transactions?",
+    "retrieved_doc_ids": [
+      "POL-001",
+      "POL-003"
+    ],
+    "similarity_scores": [
+      0.8811,
+      0.4401
+    ],
+    "answer": "Based on the most relevant policy document (\"Seller Settlement & Payment Policy\"): Marketplace settlements are processed on a T+7 cycle."
+  },
+  {
+    "query": "How long is customer transaction data retained?",
+    "retrieved_doc_ids": [
+      "POL-004",
+      "POL-006"
+    ],
+    "similarity_scores": [
+      0.9864,
+      0.23
+    ],
+    "answer": "Based on the most relevant policy document (\"Data Privacy & Retention Policy\"): Customer PII is encrypted at rest and in transit."
+  },
+  {
+    "query": "What happens when a transaction is flagged as high risk?",
+    "retrieved_doc_ids": [
+      "POL-003",
+      "POL-006"
+    ],
+    "similarity_scores": [
+      0.7236,
+      0.5895
+    ],
+    "answer": "Based on the most relevant policy document (\"Fraud & Anomaly Escalation Procedure\"): Transactions flagged by the anomaly detection system with a risk score above the configured threshold are routed to the Trust & Safety queue."
+  }
+]

@@ -1,0 +1,91 @@
+clause_id,text,category
+CL0040,Both parties agree to maintain strict confidentiality of customer PII and transaction data shared under this agreement.,Confidentiality
+CL0022,The Company shall not be held liable for indirect or consequential damages arising from delayed fulfilment.,Liability
+CL0055,This agreement may be terminated with 45 days' written notice by either party without cause.,Termination
+CL0070,"Upon termination, all outstanding settlements shall be reconciled within 30 days.",Termination
+CL0000,"Payment shall be released to the vendor within 30 days of invoice submission, subject to satisfactory delivery confirmation.",Payment Terms
+CL0026,Vendor assumes full liability for product authenticity and shall indemnify the Company against counterfeit claims.,Liability
+CL0039,Both parties agree to maintain strict confidentiality of customer PII and transaction data shared under this agreement.,Confidentiality
+CL0065,Immediate termination is permitted in the event of a confirmed compliance violation or fraud.,Termination
+CL0010,All settlements to marketplace sellers must be processed within 7 business days from the date of order completion.,Payment Terms
+CL0044,Access to seller financial records is restricted to authorised audit personnel under NDA.,Confidentiality
+CL0081,Periodic compliance audits will be conducted to verify adherence to data protection and consumer protection regulations.,Compliance
+CL0035,Liability under this clause is capped at the transaction value unless gross negligence is established.,Liability
+CL0056,This agreement may be terminated with 60 days' written notice by either party without cause.,Termination
+CL0086,Non-compliance with statutory filing requirements may result in suspension of seller privileges.,Compliance
+CL0012,Late payments beyond the agreed 7-day cycle will attract a penalty interest as per the vendor agreement.,Payment Terms
+CL0004,"Payment shall be released to the vendor within 30 days of invoice submission, subject to satisfactory delivery confirmation.",Payment Terms
+CL0018,The Company shall not be held liable for indirect or consequential damages arising from delayed fulfilment.,Liability
+CL0028,Vendor assumes full liability for product authenticity and shall indemnify the Company against counterfeit claims.,Liability
+CL0049,Confidential information disclosed during the audit shall not be shared with any third party without written consent.,Confidentiality
+CL0062,Immediate termination is permitted in the event of a confirmed compliance violation or fraud.,Termination
+CL0073,"Vendor shall comply with all applicable GST, TDS, and RBI guidelines relevant to e-commerce transactions.",Compliance
+CL0069,"Upon termination, all outstanding settlements shall be reconciled within 7 days.",Termination
+CL0076,"Vendor shall comply with all applicable GST, TDS, and RBI guidelines relevant to e-commerce transactions.",Compliance
+CL0030,Liability under this clause is capped at the transaction value unless gross negligence is established.,Liability
+CL0033,Liability under this clause is capped at the transaction value unless gross negligence is established.,Liability
+CL0011,All settlements to marketplace sellers must be processed within 45 business days from the date of order completion.,Payment Terms
+CL0066,"Upon termination, all outstanding settlements shall be reconciled within 15 days.",Termination
+CL0067,"Upon termination, all outstanding settlements shall be reconciled within 45 days.",Termination
+CL0031,Liability under this clause is capped at the transaction value unless gross negligence is established.,Liability
+CL0075,"Vendor shall comply with all applicable GST, TDS, and RBI guidelines relevant to e-commerce transactions.",Compliance
+CL0009,All settlements to marketplace sellers must be processed within 7 business days from the date of order completion.,Payment Terms
+CL0068,"Upon termination, all outstanding settlements shall be reconciled within 30 days.",Termination
+CL0005,"Payment shall be released to the vendor within 7 days of invoice submission, subject to satisfactory delivery confirmation.",Payment Terms
+CL0042,Access to seller financial records is restricted to authorised audit personnel under NDA.,Confidentiality
+CL0047,Access to seller financial records is restricted to authorised audit personnel under NDA.,Confidentiality
+CL0016,Late payments beyond the agreed 30-day cycle will attract a penalty interest as per the vendor agreement.,Payment Terms
+CL0045,Access to seller financial records is restricted to authorised audit personnel under NDA.,Confidentiality
+CL0034,Liability under this clause is capped at the transaction value unless gross negligence is established.,Liability
+CL0007,All settlements to marketplace sellers must be processed within 7 business days from the date of order completion.,Payment Terms
+CL0078,Periodic compliance audits will be conducted to verify adherence to data protection and consumer protection regulations.,Compliance
+CL0027,Vendor assumes full liability for product authenticity and shall indemnify the Company against counterfeit claims.,Liability
+CL0019,The Company shall not be held liable for indirect or consequential damages arising from delayed fulfilment.,Liability
+CL0084,Non-compliance with statutory filing requirements may result in suspension of seller privileges.,Compliance
+CL0025,Vendor assumes full liability for product authenticity and shall indemnify the Company against counterfeit claims.,Liability
+CL0053,Confidential information disclosed during the audit shall not be shared with any third party without written consent.,Confidentiality
+CL0013,Late payments beyond the agreed 7-day cycle will attract a penalty interest as per the vendor agreement.,Payment Terms
+CL0024,Vendor assumes full liability for product authenticity and shall indemnify the Company against counterfeit claims.,Liability
+CL0003,"Payment shall be released to the vendor within 7 days of invoice submission, subject to satisfactory delivery confirmation.",Payment Terms
+CL0017,Late payments beyond the agreed 7-day cycle will attract a penalty interest as per the vendor agreement.,Payment Terms
+CL0038,Both parties agree to maintain strict confidentiality of customer PII and transaction data shared under this agreement.,Confidentiality
+CL0008,All settlements to marketplace sellers must be processed within 60 business days from the date of order completion.,Payment Terms
+CL0087,Non-compliance with statutory filing requirements may result in suspension of seller privileges.,Compliance
+CL0006,All settlements to marketplace sellers must be processed within 7 business days from the date of order completion.,Payment Terms
+CL0064,Immediate termination is permitted in the event of a confirmed compliance violation or fraud.,Termination
+CL0036,Both parties agree to maintain strict confidentiality of customer PII and transaction data shared under this agreement.,Confidentiality
+CL0080,Periodic compliance audits will be conducted to verify adherence to data protection and consumer protection regulations.,Compliance
+CL0089,Non-compliance with statutory filing requirements may result in suspension of seller privileges.,Compliance
+CL0054,This agreement may be terminated with 15 days' written notice by either party without cause.,Termination
+CL0043,Access to seller financial records is restricted to authorised audit personnel under NDA.,Confidentiality
+CL0050,Confidential information disclosed during the audit shall not be shared with any third party without written consent.,Confidentiality
+CL0046,Access to seller financial records is restricted to authorised audit personnel under NDA.,Confidentiality
+CL0061,Immediate termination is permitted in the event of a confirmed compliance violation or fraud.,Termination
+CL0088,Non-compliance with statutory filing requirements may result in suspension of seller privileges.,Compliance
+CL0015,Late payments beyond the agreed 60-day cycle will attract a penalty interest as per the vendor agreement.,Payment Terms
+CL0072,"Vendor shall comply with all applicable GST, TDS, and RBI guidelines relevant to e-commerce transactions.",Compliance
+CL0041,Both parties agree to maintain strict confidentiality of customer PII and transaction data shared under this agreement.,Confidentiality
+CL0058,This agreement may be terminated with 15 days' written notice by either party without cause.,Termination
+CL0048,Confidential information disclosed during the audit shall not be shared with any third party without written consent.,Confidentiality
+CL0079,Periodic compliance audits will be conducted to verify adherence to data protection and consumer protection regulations.,Compliance
+CL0057,This agreement may be terminated with 30 days' written notice by either party without cause.,Termination
+CL0032,Liability under this clause is capped at the transaction value unless gross negligence is established.,Liability
+CL0085,Non-compliance with statutory filing requirements may result in suspension of seller privileges.,Compliance
+CL0059,This agreement may be terminated with 7 days' written notice by either party without cause.,Termination
+CL0063,Immediate termination is permitted in the event of a confirmed compliance violation or fraud.,Termination
+CL0077,"Vendor shall comply with all applicable GST, TDS, and RBI guidelines relevant to e-commerce transactions.",Compliance
+CL0037,Both parties agree to maintain strict confidentiality of customer PII and transaction data shared under this agreement.,Confidentiality
+CL0029,Vendor assumes full liability for product authenticity and shall indemnify the Company against counterfeit claims.,Liability
+CL0001,"Payment shall be released to the vendor within 45 days of invoice submission, subject to satisfactory delivery confirmation.",Payment Terms
+CL0052,Confidential information disclosed during the audit shall not be shared with any third party without written consent.,Confidentiality
+CL0021,The Company shall not be held liable for indirect or consequential damages arising from delayed fulfilment.,Liability
+CL0002,"Payment shall be released to the vendor within 7 days of invoice submission, subject to satisfactory delivery confirmation.",Payment Terms
+CL0023,The Company shall not be held liable for indirect or consequential damages arising from delayed fulfilment.,Liability
+CL0083,Periodic compliance audits will be conducted to verify adherence to data protection and consumer protection regulations.,Compliance
+CL0074,"Vendor shall comply with all applicable GST, TDS, and RBI guidelines relevant to e-commerce transactions.",Compliance
+CL0082,Periodic compliance audits will be conducted to verify adherence to data protection and consumer protection regulations.,Compliance
+CL0020,The Company shall not be held liable for indirect or consequential damages arising from delayed fulfilment.,Liability
+CL0060,Immediate termination is permitted in the event of a confirmed compliance violation or fraud.,Termination
+CL0071,"Upon termination, all outstanding settlements shall be reconciled within 7 days.",Termination
+CL0014,Late payments beyond the agreed 45-day cycle will attract a penalty interest as per the vendor agreement.,Payment Terms
+CL0051,Confidential information disclosed during the audit shall not be shared with any third party without written consent.,Confidentiality

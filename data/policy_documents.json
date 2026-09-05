@@ -1,0 +1,32 @@
+[
+  {
+    "doc_id": "POL-001",
+    "title": "Seller Settlement & Payment Policy",
+    "text": "Marketplace settlements are processed on a T+7 cycle. Sellers must submit GST-compliant invoices. Disputed settlements are held in escrow pending resolution. Refund adjustments are netted against the next settlement cycle. Repeated settlement disputes trigger a manual audit review."
+  },
+  {
+    "doc_id": "POL-002",
+    "title": "Vendor Onboarding & KYC Compliance",
+    "text": "All vendors must complete KYC verification including PAN, GST, and bank account validation before onboarding. High-risk categories (electronics, mobiles) require an additional business verification step. Re-verification is mandatory every 12 months."
+  },
+  {
+    "doc_id": "POL-003",
+    "title": "Fraud & Anomaly Escalation Procedure",
+    "text": "Transactions flagged by the anomaly detection system with a risk score above the configured threshold are routed to the Trust & Safety queue. High-value transactions from accounts younger than 7 days require secondary verification before payout release."
+  },
+  {
+    "doc_id": "POL-004",
+    "title": "Data Privacy & Retention Policy",
+    "text": "Customer PII is encrypted at rest and in transit. Transaction logs are retained for 7 years to satisfy statutory audit requirements. Access to raw PII is restricted to roles with explicit data-access approval."
+  },
+  {
+    "doc_id": "POL-005",
+    "title": "Refund & Chargeback Policy",
+    "text": "Refunds are auto-approved for undelivered orders after the SLA breach window. Chargebacks disputed by the seller are escalated to the audit team with supporting evidence within 5 business days."
+  },
+  {
+    "doc_id": "POL-006",
+    "title": "Audit Trail & Change Management Policy",
+    "text": "Every manual override on a flagged transaction must be logged with the reviewer ID, justification, and timestamp. Audit trail records are immutable and reviewed quarterly by internal audit."
+  }
+]
