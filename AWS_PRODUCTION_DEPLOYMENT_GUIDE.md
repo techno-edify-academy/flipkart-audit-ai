@@ -334,8 +334,8 @@ uvicorn src.production.api_service:app --reload --port 8000
 Leave this running, open a **second** terminal (remember to `cd` into the project folder and activate the venv again — Part 5.1), and run:
 
 ```
-curl http://localhost:8000/health
-curl -X POST http://localhost:8000/ask-policy -H "Content-Type: application/json" -d "{\"question\": \"What is the settlement cycle for disputed transactions?\"}"
+curl.exe http://localhost:8000/health
+curl.exe -X POST http://localhost:8000/ask-policy -H "Content-Type: application/json" -d '{\"question\": \"What is the settlement cycle for disputed transactions?\"}' 
 ```
 
 You should get back a real, GPT-4-generated answer citing a policy document. Go back to your first terminal and press `Ctrl+C` to stop the server once you've confirmed this works.

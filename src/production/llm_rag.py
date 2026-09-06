@@ -7,6 +7,15 @@ src/rag_policy_assistant.py. Same pipeline shape (embed docs -> index in
 FAISS -> retrieve top-k -> generate grounded answer) - this is the real
 implementation the resume bullet refers to.
 
+Built with LangChain's modern LCEL ("LangChain Expression Language")
+composition style (retriever | prompt | llm, piped together), not the older
+langchain.chains.RetrievalQA class - that class was removed from the
+langchain package in LangChain 1.0 (mid-2025). If you're reading this in a
+future LangChain version and something here has changed again: that's
+normal for this ecosystem, not a sign this code is wrong - LangChain's API
+has broken backward compatibility several times. Check
+https://python.langchain.com/docs/versions/ for what changed.
+
 Requires:
   - OPENAI_API_KEY environment variable set to a valid key with billing
     enabled (see Part 6 of the deployment guide).
@@ -28,8 +37,9 @@ USE_REAL_LLM = bool(os.environ.get("OPENAI_API_KEY"))
 if USE_REAL_LLM:
     from langchain_openai import OpenAIEmbeddings, ChatOpenAI
     from langchain_community.vectorstores import FAISS as LC_FAISS
-    from langchain.chains import RetrievalQA
     from langchain_core.prompts import PromptTemplate
+    from langchain_core.runnables import RunnablePassthrough
+    from langchain_core.output_parsers import StrOutputParser
 
 
 PROMPT_TEMPLATE = """You are a compliance policy assistant for an e-commerce audit team.
@@ -44,35 +54,50 @@ QUESTION: {question}
 ANSWER:"""
 
 
+def _format_docs(docs) -> str:
+    return "\n".join(f"- [{d.metadata['title']}] {d.page_content}" for d in docs)
+
+
 def build_real_rag_chain(policy_docs: list[dict]):
-    """Builds a LangChain RetrievalQA chain backed by a real FAISS + OpenAI embeddings index."""
+    """
+    Builds an LCEL RAG chain backed by a real FAISS + OpenAI embeddings
+    index. Returns (chain, retriever) - the retriever is returned
+    separately so callers can also fetch which documents were used as
+    sources (the chain itself only returns the final answer text).
+    """
     texts = [d["text"] for d in policy_docs]
     metadatas = [{"doc_id": d["doc_id"], "title": d["title"]} for d in policy_docs]
 
     embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
     vectorstore = LC_FAISS.from_texts(texts, embeddings, metadatas=metadatas)
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 2})
 
     llm = ChatOpenAI(model="gpt-4o", temperature=0)
     prompt = PromptTemplate(template=PROMPT_TEMPLATE, input_variables=["context", "question"])
 
-    qa_chain = RetrievalQA.from_chain_type(
-        llm=llm,
-        retriever=vectorstore.as_retriever(search_kwargs={"k": 2}),
-        chain_type_kwargs={"prompt": prompt},
-        return_source_documents=True,
+    chain = (
+        {"context": retriever | _format_docs, "question": RunnablePassthrough()}
+        | prompt
+        | llm
+        | StrOutputParser()
     )
-    return qa_chain
+    return chain, retriever
 
 
 def answer_query(query: str, policy_docs: list[dict]) -> dict:
     if USE_REAL_LLM:
-        chain = build_real_rag_chain(policy_docs)
-        result = chain.invoke({"query": query})
-        sources = [d.metadata["title"] for d in result["source_documents"]]
-        return {"answer": result["result"], "sources": sources, "mode": "real-gpt4"}
+        chain, retriever = build_real_rag_chain(policy_docs)
+        answer = chain.invoke(query)
+        sources = [d.metadata["title"] for d in retriever.invoke(query)]
+        return {"answer": answer, "sources": sources, "mode": "real-gpt4"}
 
     # Fallback used automatically when no OPENAI_API_KEY is set (e.g. this sandbox,
     # or a laptop during development before billing is configured).
+    # rag_policy_assistant.py lives one directory up (src/), not next to this
+    # file (src/production/) - add it to sys.path so the import resolves
+    # regardless of which directory this script is run from.
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
     from rag_policy_assistant import build_embeddings, embed_query, call_llm
     import faiss
     import numpy as np

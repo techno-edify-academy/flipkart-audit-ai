@@ -23,6 +23,7 @@ mlflow-skinny>=2.10   # NOT the full "mlflow" package - full mlflow pulls in the
 # Real AI stack (replaces the sandbox stand-ins)
 torch>=2.2            # real PyTorch autoencoder
 langchain>=0.2
+langchain-community>=0.2   # provides the FAISS vector store wrapper used in llm_rag.py
 langchain-openai>=0.1
 openai>=1.30
 
