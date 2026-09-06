@@ -16,6 +16,9 @@ Usage (drop-in replacement inside anomaly_detection.py):
 Run this file directly for a quick self-test on random data:
     python3 src/production/torch_autoencoder.py
 """
+import os
+import tempfile
+
 import numpy as np
 import torch
 import torch.nn as nn
@@ -104,6 +107,8 @@ if __name__ == "__main__":
     print(f"Mean anomaly score - anomalous rows:       {scores[50:].mean():.3f}")
     print("(the anomalous rows should score noticeably higher)")
 
-    save_model(model, "/tmp/autoencoder_selftest.pt")
-    reloaded = load_model("/tmp/autoencoder_selftest.pt")
+    save_path = os.path.join(tempfile.gettempdir(), "autoencoder_selftest.pt")
+    print(f"\nSaving model to {save_path} and reloading it...")
+    save_model(model, save_path)
+    reloaded = load_model(save_path)
     print("\nSaved and reloaded model successfully:", type(reloaded).__name__)

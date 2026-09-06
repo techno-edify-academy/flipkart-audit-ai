@@ -11,12 +11,13 @@ automatically. You do not call this script directly - the SageMaker SDK
 does (see Part 7.9 of the deployment guide, infra/09_train_on_sagemaker.py).
 
 Local test (simulates what SageMaker does, without needing AWS):
-    python3 src/production/sagemaker_train.py --train data --model-dir /tmp/model_output
+    python3 src/production/sagemaker_train.py --train data --model-dir ./model_output
 """
 import argparse
 import json
 import os
 import pickle
+import tempfile
 
 import numpy as np
 import pandas as pd
@@ -34,9 +35,13 @@ def parse_args():
     parser = argparse.ArgumentParser()
     # SageMaker sets these as environment variables automatically inside the
     # training container; the defaults let you run the exact same script
-    # locally for testing.
+    # locally for testing. tempfile.gettempdir() resolves to the right
+    # place on any OS (Linux/Mac: /tmp, Windows: something like
+    # C:\\Users\\you\\AppData\\Local\\Temp) - a literal "/tmp" default would
+    # crash on Windows, which has no such folder.
     parser.add_argument("--train", type=str, default=os.environ.get("SM_CHANNEL_TRAIN", "data"))
-    parser.add_argument("--model-dir", type=str, default=os.environ.get("SM_MODEL_DIR", "/tmp/model_output"))
+    parser.add_argument("--model-dir", type=str,
+                         default=os.environ.get("SM_MODEL_DIR", os.path.join(tempfile.gettempdir(), "model_output")))
     parser.add_argument("--n-estimators", type=int, default=150)
     parser.add_argument("--max-depth", type=int, default=4)
     parser.add_argument("--precision-target-quantile", type=float, default=0.981)
