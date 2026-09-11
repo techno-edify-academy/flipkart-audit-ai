@@ -20,7 +20,7 @@ create_role_if_missing() {
   else
     aws iam create-role \
       --role-name "$role_name" \
-      --assume-role-policy-document "file://$trust_policy_file" \
+      --assume-role-policy-document "$(to_file_uri "$trust_policy_file")" \
       --description "Created for the $PROJECT_NAME demo (see AWS_PRODUCTION_DEPLOYMENT_GUIDE.md)"
     echo "Created IAM role: $role_name"
   fi
@@ -40,7 +40,7 @@ aws iam attach-role-policy --role-name "$LAMBDA_ROLE_NAME" \
 aws iam attach-role-policy --role-name "$LAMBDA_ROLE_NAME" \
   --policy-arn arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess
 aws iam attach-role-policy --role-name "$LAMBDA_ROLE_NAME" \
-  --policy-arn arn:aws:iam::aws:policy/AWSLambdaSQSQueueExecutionRole
+  --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaSQSQueueExecutionRole
 
 # --- 2. SageMaker execution role ---
 cat > "$TMP_DIR/sagemaker-trust.json" <<'EOF'

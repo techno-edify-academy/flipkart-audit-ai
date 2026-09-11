@@ -108,7 +108,6 @@ if __name__ == "__main__":
     print("(the anomalous rows should score noticeably higher)")
 
     save_path = os.path.join(tempfile.gettempdir(), "autoencoder_selftest.pt")
-    print(f"\nSaving model to {save_path} and reloading it...")
     save_model(model, save_path)
     reloaded = load_model(save_path)
     print("\nSaved and reloaded model successfully:", type(reloaded).__name__)

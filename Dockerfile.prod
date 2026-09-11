@@ -6,6 +6,18 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+# pip normally installs pre-built wheels for the compiled packages in
+# requirements-prod.txt (numpy, pandas, scikit-learn, faiss-cpu) - no
+# compiler needed. But this "slim" base image ships with no C/C++ compiler
+# at all, so if pip ever can't find a matching pre-built wheel for one of
+# them on this exact platform and falls back to compiling from source, the
+# build fails outright without one. (This is exactly what happened with
+# numpy on the Lambda image this same repo builds - see Dockerfile.lambda.)
+# Installing the toolchain is a one-time cost that makes this build
+# resilient either way.
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements-prod.txt .
 RUN pip install --no-cache-dir -r requirements-prod.txt
 RUN python -m spacy download en_core_web_sm || \

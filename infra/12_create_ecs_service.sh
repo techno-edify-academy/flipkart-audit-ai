@@ -109,7 +109,7 @@ TASK_DEF_JSON=$(cat <<EOF
 EOF
 )
 echo "$TASK_DEF_JSON" > "$(dirname "$0")/.task-definition.json"
-aws ecs register-task-definition --cli-input-json "file://$(dirname "$0")/.task-definition.json" --region "$AWS_REGION" >/dev/null
+aws ecs register-task-definition --cli-input-json "$(to_file_uri "$(dirname "$0")/.task-definition.json")" --region "$AWS_REGION" >/dev/null
 
 echo "Creating (or updating) the ECS service..."
 if aws ecs describe-services --cluster "$ECS_CLUSTER_NAME" --services "$ECS_SERVICE_NAME" --region "$AWS_REGION" \

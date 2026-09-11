@@ -4,7 +4,36 @@
 # regardless of what OS you're building this on (Mac, Windows, Linux all
 # produce an identical, correct image here - that's the whole point of
 # building a container instead of a plain .zip for this function).
-FROM public.ecr.aws/lambda/python:3.11
+#
+# Using Python 3.12 here specifically (not 3.11): AWS's Python 3.12+ Lambda
+# base images run on Amazon Linux 2023, which ships a modern glibc (2.34).
+# The Python 3.11 image runs on the older Amazon Linux 2 (glibc 2.26) -
+# recent numpy releases only publish wheels requiring glibc >= 2.27/2.28,
+# so on Amazon Linux 2, pip falls back to compiling numpy from source,
+# which then fails too, because Amazon Linux 2's stock gcc (7.3.1) is older
+# than what numpy's build system requires (gcc >= 9.3). Getting a new
+# enough compiler onto Amazon Linux 2 means pulling in devtoolset/SCL
+# packages - a lot of moving parts for something Amazon Linux 2023 sidesteps
+# entirely by just having a current glibc. If you ever have a reason to pin
+# back to python:3.11, expect to also pin numpy to an older release with
+# manylinux2014/manylinux_2_17 wheels, or install a devtoolset compiler.
+FROM public.ecr.aws/lambda/python:3.12
+
+# pip normally installs pre-built wheels for pandas/numpy/scikit-learn/
+# xgboost (no compiler needed), but this minimal base image ships with no
+# C/C++ compiler at all - so if pip ever can't find a matching pre-built
+# wheel for one of these packages on this exact platform (which happens
+# occasionally, e.g. right after a new package version is released and
+# wheels haven't been published for every platform yet) and falls back to
+# compiling from source, the build fails outright without this. Installing
+# the toolchain is a one-time cost that makes this Dockerfile resilient
+# either way, regardless of which exact package versions pip resolves to
+# when you build it.
+#
+# Package manager note: Python 3.12+ Lambda base images run on Amazon Linux
+# 2023, which uses "dnf". The older Python 3.11 image (Amazon Linux 2) used
+# "yum" instead - don't mix the two up if you ever change the FROM line.
+RUN dnf install -y gcc gcc-c++ python3-devel && dnf clean all
 
 COPY src/production/lambda_handler.py ${LAMBDA_TASK_ROOT}/
 RUN pip install --no-cache-dir pandas numpy scikit-learn xgboost boto3

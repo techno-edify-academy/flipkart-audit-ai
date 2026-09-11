@@ -333,9 +333,17 @@ uvicorn src.production.api_service:app --reload --port 8000
 
 Leave this running, open a **second** terminal (remember to `cd` into the project folder and activate the venv again — Part 5.1), and run:
 
+> **Windows PowerShell users, read this first:** PowerShell secretly aliases the word `curl` to its own `Invoke-WebRequest` command, which uses completely different flags — `-H` and `-d` will fail with a confusing `Cannot bind parameter` error. Fix: type `curl.exe` (with `.exe`) instead of `curl`. Second gotcha, specific to commands with a JSON body: **use single quotes around the JSON**, exactly as shown below — PowerShell does NOT treat `\"` as an escaped quote (only `` `" `` or `""` are), so a double-quoted JSON body with backslash-escaped inner quotes will silently mis-parse. **Mac/Linux/Git Bash users:** the commands below work as-is, no change needed.
+
 ```
 curl.exe http://localhost:8000/health
-curl.exe -X POST http://localhost:8000/ask-policy -H "Content-Type: application/json" -d '{\"question\": \"What is the settlement cycle for disputed transactions?\"}' 
+curl.exe -X POST http://localhost:8000/ask-policy -H "Content-Type: application/json" -d '{"question": "What is the settlement cycle for disputed transactions?"}'
+```
+
+**If `curl.exe` still misbehaves** (native argument-passing has changed across PowerShell versions, so this varies by system), use PowerShell's own built-in command instead, which sidesteps curl entirely:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:8000/ask-policy" -Method Post -ContentType "application/json" -Body '{"question": "What is the settlement cycle for disputed transactions?"}'
 ```
 
 You should get back a real, GPT-4-generated answer citing a policy document. Go back to your first terminal and press `Ctrl+C` to stop the server once you've confirmed this works.
@@ -356,11 +364,17 @@ Open `infra/00_config.sh` in VS Code. Change these two lines if needed:
 
 Save the file. You won't need to touch any other `infra/` file.
 
-On Mac/Linux, make the scripts runnable:
+**Mac/Linux:** you can keep using the same terminal you've been using. Make the scripts runnable:
 ```
 chmod +x infra/*.sh
 ```
-On Windows, run every `.sh` script below by prefixing it with `bash`, e.g. `bash infra/01_create_iam_roles.sh` (Git Bash, installed alongside Git in Part 2.2, provides the `bash` command).
+
+**Windows:** don't try to run `.sh` scripts from PowerShell (even prefixed with `bash`) — many Windows machines have a second, broken `bash.exe` bundled with Windows itself (`C:\Windows\System32\bash.exe`, a stub that tries to launch WSL) that can shadow Git Bash's real one on PATH, causing a `execvpe(/bin/bash) failed` error. Avoid the ambiguity entirely: open the **dedicated Git Bash application** instead — press the Windows key, type `Git Bash`, and open it as its own terminal window (installed automatically alongside Git in Part 2.2). In that window, `cd` to your project using Unix-style path syntax (forward slashes, drive letter lowercased in `/c/...`) — for example, if your folder is `C:\Users\Lenovo\Downloads\files (1)\flipkart_audit_ai`, run:
+```bash
+cd "/c/Users/Lenovo/Downloads/files (1)/flipkart_audit_ai"
+chmod +x infra/*.sh
+```
+**Every command in the rest of Part 7 below should be run inside this Git Bash window**, exactly as written (no `bash` prefix needed — you're already in a bash shell). Part 7.9 needs your Python venv active — Git Bash can do that too (see the reminder there), so there's no need to switch back to PowerShell at any point in Part 7.
 
 ### 7.1 — Create IAM roles (permissions for AWS services to act on your behalf)
 
@@ -409,7 +423,7 @@ Creates the main queue plus a dead-letter queue (a safety net for messages that 
 ./06_build_and_push_lambda_image.sh
 ```
 
-This builds a Docker image containing your scoring code and pushes it to AWS. First run takes a few minutes (downloading base image layers); later runs are much faster.
+This builds a Docker image containing your scoring code and pushes it to AWS. First run takes several minutes — downloading base image layers, then installing a small C compiler toolchain (needed as a fallback in case pip can't find a pre-built wheel for a package and has to compile it) — later runs are much faster since Docker caches these layers.
 
 ### 7.7 — Build and push the API service image
 
@@ -417,7 +431,7 @@ This builds a Docker image containing your scoring code and pushes it to AWS. Fi
 ./07_build_and_push_api_image.sh
 ```
 
-Same idea, for the FastAPI document-classifier/RAG service that will run on ECS.
+Same idea, for the FastAPI document-classifier/RAG service that will run on ECS. This one takes noticeably longer the first time — it's installing the full production dependency set (including PyTorch and LangChain).
 
 ### 7.8 — Store your OpenAI key in AWS
 
@@ -431,7 +445,11 @@ Use the same key from Part 1.3. This stores it in AWS Secrets Manager, encrypted
 
 ### 7.9 — Train the model on SageMaker
 
-First, install the extra local package this step needs:
+Make sure your Python venv from Part 5.1 is active in this window:
+- **Mac/Linux:** `source venv/bin/activate`
+- **Windows, in the Git Bash window:** `source venv/Scripts/activate` (note: `Scripts`, not `bin` — Windows venvs use a different folder name even under Git Bash)
+
+Install the extra local package this step needs:
 ```
 pip install sagemaker
 ```
@@ -441,6 +459,8 @@ Then, from the project's **root folder** (not `infra/` — go up one level first
 cd ..
 python3 infra/09_train_on_sagemaker.py
 ```
+
+(Windows: use `python` instead of `python3`, same as everywhere else in this guide.)
 
 This provisions a real (billed) `ml.m5.large` training instance, runs `sagemaker_train.py` on it, and shuts the instance down automatically when training finishes — typically 3–6 minutes total, costing roughly $0.02. Watch the output: you're looking for `Validation precision: 0.9...` followed by a `Training complete` message with an S3 path.
 
@@ -481,22 +501,26 @@ You have now deployed every piece described in your resume's tech stack for this
 
 ### 8.1 — Test the live API service
 
-Using the URL printed at the end of Part 7.12:
+Using the URL printed at the end of Part 7.12 (**Windows: `curl.exe` not `curl`, and single-quoted JSON bodies — see the note in Part 6.5**):
 
 ```
-curl http://YOUR-ALB-URL/health
-curl -X POST http://YOUR-ALB-URL/classify-clause -H "Content-Type: application/json" -d "{\"text\": \"The vendor must indemnify the company against counterfeit claims.\"}"
-curl -X POST http://YOUR-ALB-URL/ask-policy -H "Content-Type: application/json" -d "{\"question\": \"How long is customer transaction data retained?\"}"
+curl.exe http://YOUR-ALB-URL/health
+curl.exe -X POST http://YOUR-ALB-URL/classify-clause -H "Content-Type: application/json" -d '{"text": "The vendor must indemnify the company against counterfeit claims."}'
+curl.exe -X POST http://YOUR-ALB-URL/ask-policy -H "Content-Type: application/json" -d '{"question": "How long is customer transaction data retained?"}'
 ```
 
 You can also just paste `http://YOUR-ALB-URL/health` into a normal web browser.
 
 ### 8.2 — Test the Lambda anomaly-scoring pipeline
 
-This is the part triggered by a message landing on the SQS queue, so to test it, send a fake transaction message:
+This is the part triggered by a message landing on the SQS queue, so to test it, send a fake transaction message. **Windows PowerShell:** use `Get-Content infra/.queue_url` instead of `$(cat ...)` for reading the saved queue URL, shown below; **Mac/Linux/Git Bash:** use the `$(cat ...)` form.
 
 ```
-aws sqs send-message --queue-url $(cat infra/.queue_url) --message-body "{\"transaction_id\": \"TXN_TEST_001\", \"amount\": 95000, \"account_age_days\": 2, \"hour_of_day\": 3, \"is_weekend\": 0, \"merchant_category\": \"Electronics\", \"payment_mode\": \"UPI\"}" --region YOUR_REGION
+# Mac/Linux/Git Bash:
+aws sqs send-message --queue-url $(cat infra/.queue_url) --message-body '{"transaction_id": "TXN_TEST_001", "amount": 95000, "account_age_days": 2, "hour_of_day": 3, "is_weekend": 0, "merchant_category": "Electronics", "payment_mode": "UPI"}' --region YOUR_REGION
+
+# Windows PowerShell:
+aws sqs send-message --queue-url (Get-Content infra/.queue_url) --message-body '{"transaction_id": "TXN_TEST_001", "amount": 95000, "account_age_days": 2, "hour_of_day": 3, "is_weekend": 0, "merchant_category": "Electronics", "payment_mode": "UPI"}' --region YOUR_REGION
 ```
 
 (Replace `YOUR_REGION` with what you set in `infra/00_config.sh`.) This transaction is deliberately suspicious — a large amount, on a 2-day-old account, at 3am — so it should get flagged.
@@ -504,7 +528,7 @@ aws sqs send-message --queue-url $(cat infra/.queue_url) --message-body "{\"tran
 Wait about 10 seconds for Lambda to process it, then check DynamoDB:
 
 ```
-aws dynamodb get-item --table-name flipkart-audit-ai-transaction-scores --key "{\"transaction_id\": {\"S\": \"TXN_TEST_001\"}}" --region YOUR_REGION
+aws dynamodb get-item --table-name flipkart-audit-ai-transaction-scores --key '{"transaction_id": {"S": "TXN_TEST_001"}}' --region YOUR_REGION
 ```
 
 You should see the item back with a `risk_score` and `flagged` field. You can also watch it happen live: AWS Console → search **CloudWatch** → **Log groups** → `/aws/lambda/flipkart-audit-ai-anomaly-scorer` → click the most recent log stream to see the function's execution logs.
@@ -561,6 +585,12 @@ Just re-run Parts 7.1 through 7.12 in order — every script checks whether its 
 
 ## Part 11 — Troubleshooting
 
+**`WSL ... ERROR: CreateProcessCommon:818: execvpe(/bin/bash) failed` when running an infra script on Windows**
+You ran `bash infra/...` from PowerShell, and PowerShell resolved `bash` to Windows' own broken WSL stub instead of Git Bash's real one. Don't invoke `bash` from PowerShell at all — open the dedicated **Git Bash** application (Windows key → type "Git Bash") and run the script from inside that window instead, with no `bash` prefix (e.g. `./01_create_iam_roles.sh`). See Part 7.0.
+
+**`Unable to load paramfile file:///tmp/tmp.xxxxxx/....json: [Errno 2] No such file or directory` when running an infra script in Git Bash**
+This is a Git-Bash-on-Windows-specific quirk in how paths get passed to the AWS CLI (which is a native Windows program, not a Git-Bash-aware one) — the scripts in this repo already account for it, so if you're seeing this, you're most likely running an older copy. Re-download the latest `flipkart_audit_ai.zip` and re-run the step. (For the curious: it happens because `aws.exe` doesn't understand Git Bash's virtual `/tmp` path, and Git Bash's automatic path translation only fixes up an argument that itself starts with `/` — it doesn't reach inside a `file://...` string to translate the path embedded there.)
+
 **`aws: command not found` / `'aws' is not recognized`**
 The AWS CLI isn't installed, or your terminal was opened before installation finished. Close and reopen your terminal (or restart your computer on Windows), then retry Part 2.5's verification step.
 
@@ -581,6 +611,9 @@ Check **AWS Console → ECS → Clusters → your cluster → Tasks → click th
 
 **`/ask-policy` returns an OpenAI authentication error on AWS but worked locally**
 The key stored in Secrets Manager (Part 7.8) is a placeholder or has expired. Re-run `./08_create_secrets.sh sk-proj-your-real-key`, then force a fresh deployment: `aws ecs update-service --cluster flipkart-audit-ai-cluster --service flipkart-audit-ai-api-service --force-new-deployment --region YOUR_REGION`.
+
+**Docker build fails during `pip install` with `Unknown compiler(s)`, `NumPy requires GCC >= 9.3`, or `error: metadata-generation-failed` (Part 7.6 or 7.7)**
+pip couldn't find a pre-built wheel for one of the packages (usually numpy) on that exact platform and tried to compile it from source. Either the base image had no C compiler at all, or (for `Dockerfile.lambda` specifically) had one too old for what modern numpy requires — Amazon Linux 2's stock GCC is 7.3.1, well below numpy's minimum of 9.3. This repo's Dockerfiles already account for both: the Lambda image runs on the newer Amazon Linux 2023 (via the `python:3.12` base image), which ships a modern enough glibc/compiler that this doesn't come up, and the other two Dockerfiles install a build toolchain as a fallback. If you're hitting either error, you're most likely running an older copy — re-download the latest `flipkart_audit_ai.zip` and re-run the build.
 
 **`spacy` model download fails**
 Your network is blocking the default download command. Use the direct wheel-install fallback command shown in Part 5.3.

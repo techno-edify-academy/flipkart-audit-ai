@@ -16,7 +16,7 @@ docker build -f Dockerfile.lambda -t "$REPO_NAME:latest" .
 
 echo "Tagging and pushing to ECR..."
 docker tag "$REPO_NAME:latest" "$ECR_URI:latest"
-docker push "$ECR_URI:latest"
+retry docker push "$ECR_URI:latest"
 
 echo "$ECR_URI" > infra/.lambda_ecr_uri
 echo ""

@@ -31,12 +31,13 @@ cat > "$TMP_DIR/attributes.json" <<EOF
 EOF
 
 QUEUE_URL=$(aws sqs get-queue-url --queue-name "$SQS_QUEUE_NAME" --region "$AWS_REGION" --query QueueUrl --output text 2>/dev/null || true)
+ATTRS_URI=$(to_file_uri "$TMP_DIR/attributes.json")
 if [ -z "$QUEUE_URL" ]; then
   QUEUE_URL=$(aws sqs create-queue --queue-name "$SQS_QUEUE_NAME" --region "$AWS_REGION" \
-    --attributes "file://$TMP_DIR/attributes.json" --query QueueUrl --output text)
+    --attributes "$ATTRS_URI" --query QueueUrl --output text)
   echo "Created main queue: $SQS_QUEUE_NAME"
 else
-  aws sqs set-queue-attributes --queue-url "$QUEUE_URL" --region "$AWS_REGION" --attributes "file://$TMP_DIR/attributes.json"
+  aws sqs set-queue-attributes --queue-url "$QUEUE_URL" --region "$AWS_REGION" --attributes "$ATTRS_URI"
   echo "Main queue already exists, attributes refreshed: $SQS_QUEUE_NAME"
 fi
 
